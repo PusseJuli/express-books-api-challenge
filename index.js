@@ -24,6 +24,27 @@ app.get("/books" , (req , res ) => {
 
 // TODO: Consigna 2 - GET /books/:id
 
+app.get("/books/:id" , (req , res ) => {
+
+    const id = Number(req.params.id);
+    if (Number.isNaN(id)) {
+        return res.status(400).json("ID NO VÁLIDA");
+    
+        }
+
+      const resultado = books.find(b => 
+
+        b.id === id
+      );
+
+      if(!resultado){
+
+        return res.status(404).json("LIBRO NO ENCONTRADO")
+      }
+      
+      res.status(200).json(resultado);
+
+})
 
 
 
